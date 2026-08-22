@@ -1,0 +1,143 @@
+# =========================================================
+# .NET / Visual Studio
+# =========================================================
+
+[Bb]in/
+[Oo]bj/
+.vs/
+.vscode/
+
+# User-specific files
+*.user
+*.rsuser
+*.suo
+*.userosscache
+
+# Visual Studio cache
+*.VC.db
+*.VC.VC.opendb
+
+# =========================================================
+# .NET / NuGet
+# =========================================================
+
+*.nupkg
+*.snupkg
+packages/
+.nuget/
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# =========================================================
+# .NET Logs
+# =========================================================
+
+*.log
+logs/
+Log/
+Logs/
+
+# =========================================================
+# Tests / Coverage
+# =========================================================
+
+TestResults/
+test-results/
+coverage/
+coverage.opencover.xml
+*.trx
+
+# =========================================================
+# JetBrains Rider / ReSharper
+# =========================================================
+
+.idea/
+_ReSharper*/
+*.DotSettings.user
+
+# =========================================================
+# Angular / Node.js
+# =========================================================
+
+node_modules/
+.npm/
+.pnpm-store/
+.yarn/
+.yarn-cache/
+
+# Angular build
+dist/
+out-tsc/
+.angular/
+
+# Angular cache
+.cache/
+
+# TypeScript
+*.tsbuildinfo
+
+# npm debug logs
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# =========================================================
+# Angular Environment
+# =========================================================
+
+# Local environment files
+.env
+.env.*
+!.env.example
+
+# Angular environment files containing secrets
+src/environments/environment.local.ts
+src/environments/environment.*.local.ts
+
+# =========================================================
+# Coverage
+# =========================================================
+
+coverage/
+.nyc_output/
+
+# =========================================================
+# OS
+# =========================================================
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# macOS
+.DS_Store
+
+# Linux
+*~
+
+# =========================================================
+# Docker
+# =========================================================
+
+docker-compose.override.yml
+
+# =========================================================
+# Databases / Local data
+# =========================================================
+
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# =========================================================
+# Temporary files
+# =========================================================
+
+*.tmp
+*.temp
+*.swp
+*.swo
