@@ -1,5 +1,6 @@
 ﻿using FluentAssertions;
 using MMP.Domain.Entities;
+using MMP.Domain.Exceptions;
 
 namespace MMP.Domain.Tests.Entities;
 
