@@ -1,11 +1,13 @@
 ﻿using FluentAssertions;
+using MMP.Domain.Entities;
+using MMP.Domain.Exceptions;
 
 namespace MMP.Domain.Tests.Entities;
 
-pu class UserTests
+public class UserTests
 {
     [Fact]
-    public void Constructor_WithValidData_CreatesUser()
+    public void User_Should_Be_Created_With_Valid_Data()
     {
         var user = new User("alex@gmail.com", "Alex", "hashed-password");
 
@@ -16,7 +18,7 @@ pu class UserTests
     }
 
     [Fact]
-    public void Constructor_NormalizesEmailToLowercaseAndTrims()
+    public void User_NormalizesEmailToLowercaseAndTrims()
     {
         var user = new User("  ALEX@gmail.COM  ", "Alex", "hash");
 
@@ -29,7 +31,7 @@ pu class UserTests
     [InlineData("not-an-email")]
     [InlineData("missing@domain")]
     [InlineData("@nolocalpart.com")]
-    public void Constructor_WithInvalidEmail_ThrowsInvalidUser(string email)
+    public void User_WithInvalidEmail_ThrowsInvalidUser(string email)
     {
         var act = () => new User(email, "Alex", "hash");
 
@@ -39,7 +41,7 @@ pu class UserTests
     [Theory]
     [InlineData("")]
     [InlineData("   ")]
-    public void Constructor_WithBlankDisplayName_ThrowsInvalidUser(string displayName)
+    public void User_WithBlankDisplayName_ThrowsInvalidUser(string displayName)
     {
         var act = () => new User("alex@gmail.com", displayName, "hash");
 
@@ -47,7 +49,7 @@ pu class UserTests
     }
 
     [Fact]
-    public void Constructor_WithBlankPasswordHash_ThrowsInvalidUser()
+    public void User_WithBlankPasswordHash_ThrowsInvalidUser()
     {
         var act = () => new User("alex@gmail.com", "Alex", "  ");
 
