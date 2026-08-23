@@ -27,7 +27,7 @@ public class RegisterUserHandlerTests
         new("alex@gmail.com", "Alex", "P@ssW0rd");
 
     [Fact]
-    public async Task Login_WithNewEmail_PersistsUserAndReturnsToken()
+    public async Task Register_WithNewEmail_PersistsUserAndReturnsToken()
     {
         _users.EmailExistsAsync("alex@gmail.com").Returns(false);
 
@@ -41,7 +41,7 @@ public class RegisterUserHandlerTests
     }
 
     [Fact]
-    public async Task Login_NeverPersistsThePlainTextPassword()
+    public async Task Register_NeverPersistsPlainTextPassword()
     {
         _users.EmailExistsAsync(Arg.Any<string>()).Returns(false);
         User? persisted = null;
@@ -50,12 +50,11 @@ public class RegisterUserHandlerTests
         await _handler.Handle(ValidCommand);
 
         persisted!.PasswordHash.Should().Be("hashed::P@ssW0rd");
-        persisted.PasswordHash.Should().NotContain("P@ssW0rd".AsSpan().ToString().Replace("hashed::", ""));
         _hasher.Received(1).Hash("P@ssW0rd");
     }
 
     [Fact]
-    public async Task Login_WithEmailAlreadyRegistered_ThrowsAndDoesNotPersist()
+    public async Task Register_WithEmailAlreadyRegistered_ThrowsAndDoesNotPersist()
     {
         _users.EmailExistsAsync("alex@gmail.com").Returns(true);
 
@@ -69,7 +68,7 @@ public class RegisterUserHandlerTests
     [Theory]
     [InlineData("short")]
     [InlineData("")]
-    public async Task Login_WithPasswordBelowMinimumLength_ThrowsValidation(string password)
+    public async Task Register_WithPasswordBelowMinimumLength_ThrowsValidation(string password)
     {
         _users.EmailExistsAsync(Arg.Any<string>()).Returns(false);
 
