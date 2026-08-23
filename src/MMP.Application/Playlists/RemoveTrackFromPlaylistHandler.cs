@@ -1,0 +1,15 @@
+﻿using MMP.Application.Abstractions.Persistence;
+
+namespace MMP.Application.Playlists;
+
+public sealed class RemoveTrackFromPlaylistHandler(IPlaylistRepository playlists, IUnitOfWork unitOfWork)
+{
+    public async Task Handle(RemoveTrackFromPlaylistCommand command, CancellationToken ct = default)
+    {
+        var playlist = PlaylistAccess.EnsureOwnedBy(
+            await playlists.GetByIdAsync(command.PlaylistId, ct), command.PlaylistId, command.RequesterId);
+
+        playlist.RemoveTrack(command.TrackId);
+        await unitOfWork.SaveChangesAsync(ct);
+    }
+}

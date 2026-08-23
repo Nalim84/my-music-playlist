@@ -1,6 +1,7 @@
 ﻿using FluentAssertions;
 using MMP.Application.Abstractions.Persistence;
 using MMP.Application.Abstractions.Security;
+using MMP.Application.Auth;
 using MMP.Application.Common.Exceptions;
 using MMP.Domain.Entities;
 using NSubstitute;

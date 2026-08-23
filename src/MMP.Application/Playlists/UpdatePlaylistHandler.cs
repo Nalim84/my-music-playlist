@@ -1,0 +1,19 @@
+﻿using MMP.Application.Abstractions.Persistence;
+
+namespace MMP.Application.Playlists;
+
+public sealed class UpdatePlaylistHandler(IPlaylistRepository playlists, IUnitOfWork unitOfWork)
+{
+    public async Task<PlaylistSummaryDto> Handle(UpdatePlaylistCommand command, CancellationToken ct = default)
+    {
+        var playlist = PlaylistAccess.EnsureOwnedBy(
+            await playlists.GetByIdAsync(command.PlaylistId, ct), command.PlaylistId, command.RequesterId);
+
+        playlist.Rename(command.Name);
+        playlist.ChangeDescription(command.Description);
+
+        await unitOfWork.SaveChangesAsync(ct);
+
+        return playlist.ToSummary();
+    }
+}

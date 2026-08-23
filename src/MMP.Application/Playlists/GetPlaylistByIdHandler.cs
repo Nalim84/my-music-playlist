@@ -1,0 +1,16 @@
+﻿using MMP.Application.Abstractions.Persistence;
+
+namespace MMP.Application.Playlists;
+
+public sealed class GetPlaylistByIdHandler(IPlaylistRepository playlists, ITrackRepository tracks)
+{
+    public async Task<PlaylistDetailDto> Handle(GetPlaylistByIdQuery query, CancellationToken ct = default)
+    {
+        var playlist = PlaylistAccess.EnsureOwnedBy(await playlists.GetByIdAsync(query.PlaylistId, ct), query.PlaylistId, query.RequesterId);
+
+        var trackIds = playlist.Items.Select(i => i.TrackId).ToList();
+        var trackById = (await tracks.GetByIdsAsync(trackIds, ct)).ToDictionary(t => t.Id);
+
+        return playlist.ToDetail(trackById);
+    }
+}
