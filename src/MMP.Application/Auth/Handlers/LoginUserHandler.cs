@@ -1,4 +1,5 @@
-﻿using MMP.Application.Abstractions.Persistence;
+﻿using MMP.Application.Abstractions.Messaging;
+using MMP.Application.Abstractions.Persistence;
 using MMP.Application.Abstractions.Security;
 using MMP.Application.Common.Exceptions;
 
@@ -7,7 +8,7 @@ namespace MMP.Application.Auth.Handlers;
 public sealed class LoginUserHandler(
     IUserRepository users,
     IPasswordHasher passwordHasher,
-    ITokenGenerator tokenGenerator)
+    ITokenGenerator tokenGenerator) : ICommandHandler<LoginUserCommand, AuthResult>
 {
     public async Task<AuthResult> Handle(LoginUserCommand command, CancellationToken ct = default)
     {

@@ -1,4 +1,5 @@
-﻿using MMP.Application.Abstractions.Persistence;
+﻿using MMP.Application.Abstractions.Messaging;
+using MMP.Application.Abstractions.Persistence;
 using MMP.Application.Common.Exceptions;
 
 namespace MMP.Application.Playlists.Handlers;
@@ -6,7 +7,7 @@ namespace MMP.Application.Playlists.Handlers;
 public sealed class AddTrackToPlaylistHandler(
     IPlaylistRepository playlists,
     ITrackRepository tracks,
-    IUnitOfWork unitOfWork)
+    IUnitOfWork unitOfWork) : ICommandHandler<AddTrackToPlaylistCommand>
 {
     public async Task Handle(AddTrackToPlaylistCommand command, CancellationToken ct = default)
     {

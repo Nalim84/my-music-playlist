@@ -1,4 +1,5 @@
-﻿using MMP.Application.Abstractions.Persistence;
+﻿using MMP.Application.Abstractions.Messaging;
+using MMP.Application.Abstractions.Persistence;
 using MMP.Application.Abstractions.Security;
 using MMP.Application.Common.Exceptions;
 using MMP.Domain.Entities;
@@ -9,7 +10,7 @@ public sealed class RegisterUserHandler(
     IUserRepository users,
     IUnitOfWork unitOfWork,
     IPasswordHasher passwordHasher,
-    ITokenGenerator tokenGenerator)
+    ITokenGenerator tokenGenerator) : ICommandHandler<RegisterUserCommand, AuthResult>
 {
     public const int MinPasswordLength = 8;
 

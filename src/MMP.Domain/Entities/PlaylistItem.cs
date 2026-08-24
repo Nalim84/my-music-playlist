@@ -11,6 +11,7 @@ public class PlaylistItem
         AddedAtUtc = DateTime.UtcNow;
     }
 
+    public Guid PlaylistId { get; private set; }
     public Guid TrackId { get; private set; }
     public int Position { get; private set; }
     public DateTime AddedAtUtc { get; private set; }

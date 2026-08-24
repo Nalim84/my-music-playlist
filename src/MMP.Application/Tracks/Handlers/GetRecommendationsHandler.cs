@@ -1,4 +1,5 @@
-﻿using MMP.Application.Abstractions.Persistence;
+﻿using MMP.Application.Abstractions.Messaging;
+using MMP.Application.Abstractions.Persistence;
 using MMP.Application.Playlists;
 using MMP.Application.Tracks.Operations;
 using MMP.Domain.Services;
@@ -6,6 +7,7 @@ using MMP.Domain.Services;
 namespace MMP.Application.Tracks.Handlers;
 
 public sealed class GetRecommendationsHandler(IPlaylistRepository playlists, ITrackRepository tracks)
+    : IQueryHandler<GetRecommendationsQuery, IReadOnlyList<RecommendationDto>>
 {
     public async Task<IReadOnlyList<RecommendationDto>> Handle(
         GetRecommendationsQuery query, CancellationToken ct = default)

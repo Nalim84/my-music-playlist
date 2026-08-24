@@ -1,8 +1,10 @@
-﻿using MMP.Application.Abstractions.Persistence;
+﻿using MMP.Application.Abstractions.Messaging;
+using MMP.Application.Abstractions.Persistence;
 
 namespace MMP.Application.Playlists.Handlers;
 
 public sealed class GetPlaylistByIdHandler(IPlaylistRepository playlists, ITrackRepository tracks)
+    : IQueryHandler<GetPlaylistByIdQuery, PlaylistDetailDto>
 {
     public async Task<PlaylistDetailDto> Handle(GetPlaylistByIdQuery query, CancellationToken ct = default)
     {

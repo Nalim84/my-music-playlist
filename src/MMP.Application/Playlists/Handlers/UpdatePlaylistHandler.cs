@@ -1,8 +1,10 @@
-﻿using MMP.Application.Abstractions.Persistence;
+﻿using MMP.Application.Abstractions.Messaging;
+using MMP.Application.Abstractions.Persistence;
 
 namespace MMP.Application.Playlists.Handlers;
 
 public sealed class UpdatePlaylistHandler(IPlaylistRepository playlists, IUnitOfWork unitOfWork)
+     : ICommandHandler<UpdatePlaylistCommand, PlaylistSummaryDto>
 {
     public async Task<PlaylistSummaryDto> Handle(UpdatePlaylistCommand command, CancellationToken ct = default)
     {

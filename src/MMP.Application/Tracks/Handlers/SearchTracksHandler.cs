@@ -1,10 +1,12 @@
-﻿using MMP.Application.Abstractions.Persistence;
+﻿using MMP.Application.Abstractions.Messaging;
+using MMP.Application.Abstractions.Persistence;
 using MMP.Application.Common;
 using MMP.Application.Tracks.Operations;
 
 namespace MMP.Application.Tracks.Handlers;
 
 public sealed class SearchTracksHandler(ITrackRepository tracks)
+     : IQueryHandler<SearchTracksQuery, PagedResult<TrackDto>>
 {
     public const int MaxPageSize = 100;
     public const int DefaultPageSize = 20;

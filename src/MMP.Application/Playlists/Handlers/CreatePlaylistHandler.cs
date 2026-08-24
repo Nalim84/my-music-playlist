@@ -1,9 +1,10 @@
-﻿using MMP.Application.Abstractions.Persistence;
+﻿using MMP.Application.Abstractions.Messaging;
+using MMP.Application.Abstractions.Persistence;
 using MMP.Domain.Entities;
 
 namespace MMP.Application.Playlists.Handlers;
 
-public sealed class CreatePlaylistHandler(IPlaylistRepository playlists, IUnitOfWork unitOfWork)
+public sealed class CreatePlaylistHandler(IPlaylistRepository playlists, IUnitOfWork unitOfWork) : ICommandHandler<CreatePlaylistCommand, PlaylistSummaryDto>
 {
     public async Task<PlaylistSummaryDto> Handle(CreatePlaylistCommand command, CancellationToken ct = default)
     {
