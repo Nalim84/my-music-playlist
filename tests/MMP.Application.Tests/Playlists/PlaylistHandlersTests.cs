@@ -56,7 +56,7 @@ namespace MMP.Application.Tests.Playlists
         [Fact]
         public async Task GetById_WhenOwned_ReturnsDetailWithTrackMetadata()
         {
-            var track = new Track("ACDC", "Moneytalks", "Rock", 180, 1990);
+            var track = new Track(title: "Moneytalks",artist: "ACDC",genre: "Rock",durationSeconds: 180,releaseYear: 1990);
             var playlist = new Playlist(_ownerId, "Rock");
             playlist.AddTrack(track.Id);
             _playlists.GetByIdAsync(playlist.Id, Arg.Any<CancellationToken>()).Returns(playlist);

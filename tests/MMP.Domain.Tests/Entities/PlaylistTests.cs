@@ -135,6 +135,6 @@ public class PlaylistTests
         var act = () => playlist.Rename("  ");
 
         act.Should().Throw<InvalidPlaylistNameException>();
-        playlist.Name.Should().Be("Rock Nacional");
+        playlist.Name.Should().Be("Rock");
     }
 }

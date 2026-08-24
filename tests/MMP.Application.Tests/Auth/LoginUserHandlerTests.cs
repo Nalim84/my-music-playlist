@@ -29,7 +29,7 @@ public class LoginUserHandlerTests
     public async Task Login_WithValidCredentials_ReturnsToken()
     {
         _users.GetByEmailAsync("alex@gmail.com").Returns(_existing);
-        _hasher.Verify("sup3rs3cret", "stored-hash").Returns(true);
+        _hasher.Verify("P@ssW0rd", "stored-hash").Returns(true);
 
         var result = await _handler.Handle(new LoginUserCommand("alex@gmail.com", "P@ssW0rd"));
 

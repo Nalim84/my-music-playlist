@@ -4,6 +4,7 @@ using MMP.Application.Common.Exceptions;
 using MMP.Application.Tracks.Handlers;
 using MMP.Application.Tracks.Operations;
 using MMP.Domain.Entities;
+using MMP.Domain.Services;
 using NSubstitute;
 
 namespace MMP.Application.Tests.Tracks;
@@ -132,7 +133,7 @@ public class GetRecommendationsHandlerTests
         result[0].Track.Title.Should().Be("Everlong");
         result[0].Track.Artist.Should().Be("Foo Fighters");
         result[0].Track.Genre.Should().Be("Rock");
-        result[0].Score.Should().Be(2);
+        result[0].Score.Should().Be(TrackRecommender.GenreMatchScore);
         result[0].Reasons.Should().NotBeEmpty();
     }
 

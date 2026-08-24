@@ -13,7 +13,7 @@ public class TrackRecommenderTests
         new("Everlong", "Foo Fighters", "Rock", 250, 1997);
 
     private static Track SameArtistOnly() =>
-        new("Somebody Told Me", "The Killers", "Alternative Rock", 197, 2004);
+        new("Somebody Told Me", "The Killers", "Alternative Rock", 197, 1990);
 
     private static Track SameEraOnly() =>
         new("The Pretender", "Foo Fighters", "Alternative Rock", 269, 2007);
