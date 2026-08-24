@@ -1,6 +1,6 @@
 ﻿using MMP.Application.Abstractions.Persistence;
 
-namespace MMP.Application.Playlists;
+namespace MMP.Application.Playlists.Handlers;
 
 public sealed class UpdatePlaylistHandler(IPlaylistRepository playlists, IUnitOfWork unitOfWork)
 {

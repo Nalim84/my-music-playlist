@@ -2,6 +2,7 @@
 using MMP.Application.Abstractions.Persistence;
 using MMP.Application.Common.Exceptions;
 using MMP.Application.Playlists;
+using MMP.Application.Playlists.Handlers;
 using MMP.Domain.Entities;
 using MMP.Domain.Exceptions;
 using NSubstitute;

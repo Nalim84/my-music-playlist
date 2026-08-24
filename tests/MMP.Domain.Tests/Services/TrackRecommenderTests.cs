@@ -1,4 +1,6 @@
-﻿using MMP.Domain.Entities;
+﻿using FluentAssertions;
+using MMP.Domain.Entities;
+using MMP.Domain.Services;
 
 namespace MMP.Domain.Tests.Services;
 
@@ -103,7 +105,6 @@ public class TrackRecommenderTests
     [Fact]
     public void Recommend_BreaksScoreTiesByTitleSoOutputIsDeterministic()
     {
-        // Same genre, same score; ordering must be determined by title.
         var zeta = new Track("Zeta", "Foo Fighters", "Rock", 180, 2000);
         var alfa = new Track("Alfa", "The Killers", "Rock", 180, 2000);
 

@@ -5,6 +5,3 @@ public sealed record UpdatePlaylistCommand(Guid PlaylistId, Guid RequesterId, st
 public sealed record DeletePlaylistCommand(Guid PlaylistId, Guid RequesterId);
 public sealed record AddTrackToPlaylistCommand(Guid PlaylistId, Guid RequesterId, Guid TrackId);
 public sealed record RemoveTrackFromPlaylistCommand(Guid PlaylistId, Guid RequesterId, Guid TrackId);
-
-public sealed record GetPlaylistByIdQuery(Guid PlaylistId, Guid RequesterId);
-public sealed record ListPlaylistsQuery(Guid OwnerId);

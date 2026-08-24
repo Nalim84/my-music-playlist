@@ -1,7 +1,7 @@
 ﻿using MMP.Application.Abstractions.Persistence;
 using MMP.Domain.Entities;
 
-namespace MMP.Application.Playlists;
+namespace MMP.Application.Playlists.Handlers;
 
 public sealed class CreatePlaylistHandler(IPlaylistRepository playlists, IUnitOfWork unitOfWork)
 {

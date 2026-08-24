@@ -2,7 +2,7 @@
 using MMP.Application.Abstractions.Security;
 using MMP.Application.Common.Exceptions;
 
-namespace MMP.Application.Auth;
+namespace MMP.Application.Auth.Handlers;
 
 public sealed class LoginUserHandler(
     IUserRepository users,

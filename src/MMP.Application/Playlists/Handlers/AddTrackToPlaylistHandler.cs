@@ -1,7 +1,7 @@
 ﻿using MMP.Application.Abstractions.Persistence;
 using MMP.Application.Common.Exceptions;
 
-namespace MMP.Application.Playlists;
+namespace MMP.Application.Playlists.Handlers;
 
 public sealed class AddTrackToPlaylistHandler(
     IPlaylistRepository playlists,
@@ -10,8 +10,9 @@ public sealed class AddTrackToPlaylistHandler(
 {
     public async Task Handle(AddTrackToPlaylistCommand command, CancellationToken ct = default)
     {
-        var playlist = PlaylistAccess.EnsureOwnedBy(
-            await playlists.GetByIdAsync(command.PlaylistId, ct), command.PlaylistId, command.RequesterId);
+        var playlist = PlaylistAccess
+                            .EnsureOwnedBy(await playlists.GetByIdAsync(command.PlaylistId, ct), 
+                                command.PlaylistId, command.RequesterId);
 
         if (!await tracks.ExistsAsync(command.TrackId, ct))
             throw new NotFoundException("Track", command.TrackId);
