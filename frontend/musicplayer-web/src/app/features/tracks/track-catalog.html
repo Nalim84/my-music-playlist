@@ -1,0 +1,73 @@
+<div class="stack">
+  <div>
+    <h1>Catalog</h1>
+    <p class="muted small" style="margin: 4px 0 0">
+      The platform's public library. No authentication required.
+    </p>
+  </div>
+
+  @if (error()) {
+    <div class="alert alert--error" role="alert">{{ error() }}</div>
+  }
+
+  <form [formGroup]="form" (ngSubmit)="search()" class="row" novalidate>
+    <input
+      type="search"
+      formControlName="term"
+      placeholder="Title, artist or genre"
+      aria-label="Search the catalog"
+      style="flex: 1; min-width: 220px"
+    />
+    <button type="submit">Search</button>
+  </form>
+
+  @if (loading()) {
+    <p class="muted">Loading...</p>
+  } @else if (page(); as result) {
+    @if (result.items.length === 0) {
+      <div class="empty">No tracks found for this search.</div>
+    } @else {
+      <p class="muted small" style="margin: 0">
+        {{ result.totalCount }} tracks &middot; page {{ result.page }} of {{ result.totalPages }}
+      </p>
+
+      <ul class="list">
+        @for (track of result.items; track track.id) {
+          <li>
+            <div class="list__main">
+              <div class="list__title">{{ track.title }}</div>
+              <div class="muted small">
+                {{ track.artist }} &middot; {{ track.genre }} &middot; {{ track.releaseYear }}
+                @if (track.album) {
+                  &middot; {{ track.album }}
+                }
+              </div>
+            </div>
+            <span class="muted small">{{ track.durationSeconds | duration }}</span>
+          </li>
+        }
+      </ul>
+
+      @if (result.totalPages > 1) {
+        <div class="row">
+          <button
+            type="button"
+            class="secondary"
+            [disabled]="result.page <= 1"
+            (click)="load(result.page - 1)"
+          >
+            Previous
+          </button>
+          <button
+            type="button"
+            class="secondary"
+            [disabled]="result.page >= result.totalPages"
+            (click)="load(result.page + 1)"
+          >
+            Next
+          </button>
+        </div>
+      }
+    }
+  }
+</div>

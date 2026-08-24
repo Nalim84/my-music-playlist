@@ -1,0 +1,151 @@
+@if (loading()) {
+  <p class="muted">Loading...</p>
+} @else if (!playlist()) {
+  <div class="stack">
+    @if (error()) {
+      <div class="alert alert--error" role="alert">{{ error() }}</div>
+    }
+    <a routerLink="/playlists">Back to my playlists</a>
+  </div>
+} @else {
+  <div class="stack">
+    <a routerLink="/playlists" class="small">&larr; My playlists</a>
+
+    @if (error()) {
+      <div class="alert alert--error" role="alert">{{ error() }}</div>
+    }
+
+    @if (editing()) {
+      <form [formGroup]="editForm" (ngSubmit)="saveEdit()" class="card stack" novalidate>
+        <div>
+          <label for="editName">Name</label>
+          <input id="editName" type="text" formControlName="name" />
+        </div>
+        <div>
+          <label for="editDescription">Description</label>
+          <input id="editDescription" type="text" formControlName="description" />
+        </div>
+        <div class="row">
+          <button type="submit">Save</button>
+          <button type="button" class="secondary" (click)="toggleEdit()">Cancel</button>
+        </div>
+      </form>
+    } @else {
+      <div class="spread">
+        <div>
+          <h1>{{ playlist()!.name }}</h1>
+          <p class="muted small" style="margin: 4px 0 0">
+            {{ playlist()!.tracks.length }} {{ playlist()!.tracks.length === 1 ? 'track' : 'tracks' }}
+            &middot; {{ playlist()!.totalDurationSeconds | duration }}
+            @if (playlist()!.description) {
+              &middot; {{ playlist()!.description }}
+            }
+          </p>
+        </div>
+        <div class="row">
+          <button type="button" class="secondary" (click)="toggleEdit()">Edit</button>
+          <button type="button" class="danger" (click)="deletePlaylist()">Delete</button>
+        </div>
+      </div>
+    }
+
+    <!-- Playlist tracks -->
+    <section class="stack">
+      <h2>Tracks</h2>
+      @if (playlist()!.tracks.length === 0) {
+        <div class="empty">
+          <p style="margin: 0"><strong>This playlist is empty.</strong></p>
+          <p class="small" style="margin: 4px 0 0">Search the catalog below to add tracks.</p>
+        </div>
+      } @else {
+        <ul class="list">
+          @for (track of playlist()!.tracks; track track.trackId) {
+            <li>
+              <span class="list__index">{{ track.position }}</span>
+              <div class="list__main">
+                <div class="list__title">{{ track.title }}</div>
+                <div class="muted small">
+                  {{ track.artist }} &middot; {{ track.genre }} &middot; {{ track.releaseYear }}
+                </div>
+              </div>
+              <span class="muted small">{{ track.durationSeconds | duration }}</span>
+              <button
+                type="button"
+                class="danger icon"
+                (click)="removeTrack(track.trackId)"
+                [attr.aria-label]="'Remove ' + track.title"
+              >
+                Remove
+              </button>
+            </li>
+          }
+        </ul>
+      }
+    </section>
+
+    <!-- Recommendations -->
+    @if (recommendations().length > 0) {
+      <section class="stack">
+        <div>
+          <h2>Suggestions for this playlist</h2>
+          <p class="muted small" style="margin: 4px 0 0">
+            Scored by genre, artist and era affinity with what is already in the playlist.
+          </p>
+        </div>
+        <ul class="list">
+          @for (item of recommendations(); track item.track.id) {
+            <li>
+              <span class="badge">{{ item.score }}</span>
+              <div class="list__main">
+                <div class="list__title">{{ item.track.title }}</div>
+                <div class="muted small">{{ item.track.artist }}</div>
+                <div class="muted small">
+                  @for (reason of item.reasons; track reason) {
+                    <span>&bull; {{ reason }} </span>
+                  }
+                </div>
+              </div>
+              <button type="button" class="secondary icon" (click)="addTrack(item.track)">Add</button>
+            </li>
+          }
+        </ul>
+      </section>
+    }
+
+    <!-- Catalog -->
+    <section class="stack">
+      <h2>Search the catalog</h2>
+      <form [formGroup]="searchForm" (ngSubmit)="search()" class="row" novalidate>
+        <input
+          type="search"
+          formControlName="term"
+          placeholder="Title, artist or genre"
+          aria-label="Search tracks in the catalog"
+          style="flex: 1; min-width: 220px"
+        />
+        <button type="submit">Search</button>
+      </form>
+
+      @if (searchResults().length > 0) {
+        <ul class="list">
+          @for (track of searchResults(); track track.id) {
+            <li>
+              <div class="list__main">
+                <div class="list__title">{{ track.title }}</div>
+                <div class="muted small">
+                  {{ track.artist }} &middot; {{ track.genre }} &middot; {{ track.releaseYear }}
+                </div>
+              </div>
+              <span class="muted small">{{ track.durationSeconds | duration }}</span>
+              @if (presentTrackIds().has(track.id)) {
+                <span class="muted small">Already in playlist</span>
+              } @else {
+                <button type="button" class="secondary icon" (click)="addTrack(track)">Add</button>
+              }
+            </li>
+          }
+        </ul>
+      }
+    </section>
+  </div>
+}

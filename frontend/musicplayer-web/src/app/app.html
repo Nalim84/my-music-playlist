@@ -1,0 +1,21 @@
+<header class="app-header">
+  <div class="container spread">
+    <a routerLink="/" class="app-brand">Music Player</a>
+
+    <nav class="row" aria-label="Main navigation">
+      <a routerLink="/tracks" routerLinkActive="is-active">Catalog</a>
+
+      @if (auth.isAuthenticated()) {
+        <a routerLink="/playlists" routerLinkActive="is-active">My playlists</a>
+        <span class="muted small">{{ auth.displayName() }}</span>
+        <button type="button" class="secondary icon" (click)="auth.logout()">Sign out</button>
+      } @else {
+        <a routerLink="/login" routerLinkActive="is-active">Sign in</a>
+      }
+    </nav>
+  </div>
+</header>
+
+<main class="container app-main">
+  <router-outlet />
+</main>

@@ -1,0 +1,69 @@
+<div class="stack">
+  <div class="spread">
+    <div>
+      <h1>My playlists</h1>
+      <p class="muted small" style="margin: 4px 0 0">
+        {{ items().length }} {{ items().length === 1 ? 'playlist' : 'playlists' }}
+      </p>
+    </div>
+    <button type="button" (click)="toggleForm()">
+      {{ showForm() ? 'Cancel' : 'New playlist' }}
+    </button>
+  </div>
+
+  @if (error()) {
+    <div class="alert alert--error" role="alert">{{ error() }}</div>
+  }
+
+  @if (showForm()) {
+    <form [formGroup]="form" (ngSubmit)="create()" class="card stack" novalidate>
+      <div>
+        <label for="name">Name</label>
+        <input id="name" type="text" formControlName="name" placeholder="e.g. Jazz for working" />
+      </div>
+      <div>
+        <label for="description">Description <span class="muted">(optional)</span></label>
+        <input id="description" type="text" formControlName="description" />
+      </div>
+      <div class="row">
+        <button type="submit" [disabled]="creating()">
+          {{ creating() ? 'Creating...' : 'Create' }}
+        </button>
+        <button type="button" class="secondary" (click)="toggleForm()">Cancel</button>
+      </div>
+    </form>
+  }
+
+  @if (loading()) {
+    <p class="muted">Loading...</p>
+  } @else if (items().length === 0) {
+    <div class="empty">
+      <p style="margin: 0 0 4px"><strong>No playlists yet.</strong></p>
+      <p class="small" style="margin: 0">Create your first one to start building your library.</p>
+    </div>
+  } @else {
+    <div class="grid">
+      @for (playlist of items(); track playlist.id) {
+        <a class="card card--interactive stack" [routerLink]="['/playlists', playlist.id]">
+          <div class="spread">
+            <span class="badge">{{ playlist.trackCount }} {{ playlist.trackCount === 1 ? 'track' : 'tracks' }}</span>
+            <button
+              type="button"
+              class="danger icon"
+              (click)="remove(playlist, $event)"
+              [attr.aria-label]="'Delete ' + playlist.name"
+            >
+              Delete
+            </button>
+          </div>
+          <div>
+            <h3>{{ playlist.name }}</h3>
+            @if (playlist.description) {
+              <p class="muted small" style="margin: 4px 0 0">{{ playlist.description }}</p>
+            }
+          </div>
+        </a>
+      }
+    </div>
+  }
+</div>

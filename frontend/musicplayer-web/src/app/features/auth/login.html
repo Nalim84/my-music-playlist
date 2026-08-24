@@ -1,0 +1,59 @@
+<div class="auth-page">
+  <div class="card auth-card">
+    <div class="stack">
+      <div>
+        <h1>{{ mode() === 'login' ? 'Sign in' : 'Create account' }}</h1>
+        <p class="muted small" style="margin: 6px 0 0">
+          {{ mode() === 'login'
+            ? 'Sign in to manage your playlists.'
+            : 'Create an account to start building playlists.' }}
+        </p>
+      </div>
+
+      @if (error()) {
+        <div class="alert alert--error" role="alert">{{ error() }}</div>
+      }
+
+      <form [formGroup]="form" (ngSubmit)="submit()" class="stack" novalidate>
+        <div>
+          <label for="email">E-mail</label>
+          <input id="email" type="email" formControlName="email" autocomplete="email" />
+        </div>
+
+        @if (mode() === 'register') {
+          <div>
+            <label for="displayName">Name</label>
+            <input id="displayName" type="text" formControlName="displayName" autocomplete="name" />
+          </div>
+        }
+
+        <div>
+          <label for="password">Password</label>
+          <input
+            id="password"
+            type="password"
+            formControlName="password"
+            [attr.autocomplete]="mode() === 'login' ? 'current-password' : 'new-password'"
+          />
+          @if (form.controls.password.touched && form.controls.password.hasError('minlength')) {
+            <p class="small muted" style="margin: 6px 0 0">Minimum of 8 characters.</p>
+          }
+        </div>
+
+        <button type="submit" [disabled]="busy()">
+          {{ busy() ? 'Please wait...' : mode() === 'login' ? 'Sign in' : 'Create account' }}
+        </button>
+      </form>
+
+      <div class="spread">
+        <button type="button" class="link" (click)="toggleMode()">
+          {{ mode() === 'login' ? 'No account? Sign up' : 'I already have an account' }}
+        </button>
+
+        @if (mode() === 'login') {
+          <button type="button" class="link" (click)="fillDemoCredentials()">Use demo account</button>
+        }
+      </div>
+    </div>
+  </div>
+</div>
